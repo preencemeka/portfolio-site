@@ -29,6 +29,13 @@ jobs:
             ${{ secrets.DOCKER_USERNAME }}/portfolio-app:latest
             ${{ secrets.DOCKER_USERNAME }}/portfolio-app:${{ github.sha }}
 
+      - name: Azure Login
+        run: |
+          az login --service-principal \
+          --username ${{ secrets.AZURE_CLIENT_ID }} \
+          --password ${{ secrets.AZURE_CLIENT_SECRET }} \
+          --tenant ${{ secrets.AZURE_TENANT_ID }}
+
       - name: Deploy to Azure Web App
         uses: azure/webapps-deploy@v3
         with:
